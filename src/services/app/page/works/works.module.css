@@ -20,8 +20,10 @@
   font-weight: 650;
   padding: 0 clamp(16px, 1.7vw, 30px);
 }
-.filters button:hover {
-  background: #17191c0d;
+@media (hover: hover) {
+  .filters button:hover {
+    background: #17191c0d;
+  }
 }
 .filters button[aria-pressed='true'] {
   background: var(--line-ink);

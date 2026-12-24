@@ -12,8 +12,10 @@
   padding: 0 clamp(16px, 2vw, 34px);
   white-space: nowrap;
 }
-.tabs button:hover {
-  background: #17191c0d;
+@media (hover: hover) {
+  .tabs button:hover {
+    background: #17191c0d;
+  }
 }
 .tabs button[aria-pressed='true'] {
   background: var(--line-ink);

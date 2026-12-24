@@ -51,8 +51,10 @@
   font-weight: 650;
   padding: 0 18px;
 }
-.choices button:hover {
-  background: #ecece6;
+@media (hover: hover) {
+  .choices button:hover {
+    background: #ecece6;
+  }
 }
 .choices button[aria-pressed='true'] {
   background: var(--line-ink);
