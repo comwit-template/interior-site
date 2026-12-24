@@ -16,11 +16,14 @@ export function StagePhoto({
   title,
   sweep,
   className,
+  children,
 }: {
   stages: WorkView['photos']
   title: string
   sweep: Sweep
   className?: string
+  /** 단계마다 사진 위에 똑같이 겹쳐 놓는 것. 색은 단계가 정한다. */
+  children?: React.ReactNode
 }) {
   const start = useRef<{ x: number; edge: Edge | null } | null>(null)
   const { done, draft, single } = sweep
@@ -94,7 +97,7 @@ export function StagePhoto({
             fetchPriority="high"
             draggable="false"
           />
-          <span>{label}</span>
+          {children}
         </div>
       ))}
       {knobs.map(({ edge, before, after }) => (
@@ -111,8 +114,8 @@ export function StagePhoto({
           data-edge={edge}
           onKeyDown={press(edge)}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="m8 7-5 5 5 5M16 7l5 5-5 5M3 12h18" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+            <path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4" />
           </svg>
         </div>
       ))}

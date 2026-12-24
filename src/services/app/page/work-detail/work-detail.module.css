@@ -1,109 +1,98 @@
-.back {
-  display: flex;
-  min-height: 56px;
+.head {
+  padding: 0 var(--gutter) clamp(24px, 2.6vw, 48px);
+}
+.head > a {
+  display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  border-bottom: 1px solid var(--hair);
-  font-size: 16px;
-  font-weight: 650;
-  gap: 0.5em;
-  padding: 0 var(--gutter);
+  color: var(--line-soft);
+  font-size: 14px;
+  gap: 8px;
 }
-.back svg {
-  width: 1.2em;
-  height: 1.2em;
+.head > a:hover {
+  color: var(--line-ink);
 }
-.back:hover {
-  color: var(--brand);
+.head svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.4;
 }
-/* 넓은 화면에서는 사진과 글이 나란한 두 칸이다. 사진은 화면 높이를 넘지 않는다. */
-.top {
-  display: grid;
-  border-bottom: 1.5px solid var(--line-ink);
-  grid-template-columns: minmax(0, min(66vw, (100svh - var(--bar) - 112px) * 4 / 3)) minmax(320px, 1fr);
+.head > h1 {
+  margin: clamp(8px, 1.4vw, 28px) 0 clamp(14px, 1.4vw, 28px) -0.03em;
+}
+.head > p {
+  display: flex;
+  color: var(--line-soft);
+  font-size: 15px;
+  gap: 22px;
 }
 .sheet {
-  border-right: 1.5px solid var(--line-ink);
+  padding: 0 var(--gutter);
   transition:
-    --done 0.7s cubic-bezier(0.3, 0, 0.1, 1),
-    --draft 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+    --done 0.8s cubic-bezier(0.3, 0, 0.1, 1),
+    --draft 0.8s cubic-bezier(0.3, 0, 0.1, 1);
 }
 .sheet[data-dragging='true'] {
   transition: none;
 }
+/* 넓은 화면에서도 사진 전체가 한 화면에 들어온다. */
 .photo {
+  width: 100%;
+  max-height: calc(100svh - var(--bar) - 64px);
   aspect-ratio: 4 / 3;
 }
-.sheet > :last-child {
-  border-top: 1.5px solid var(--line-ink);
+.body {
+  display: grid;
+  align-items: end;
+  gap: clamp(56px, 6vw, 120px) clamp(24px, 4vw, 80px);
+  grid-template-columns: 1fr;
+  padding: clamp(72px, 8vw, 160px) var(--gutter) clamp(96px, 10vw, 200px);
 }
-.sheet button:last-child {
-  border-right: 0;
+.body[data-photo='true'] {
+  grid-template-columns: 1.1fr 1fr;
 }
-.text {
-  padding: clamp(24px, 2.4vw, 48px) var(--gutter) clamp(32px, 3vw, 60px) clamp(24px, 2.8vw, 56px);
+.body > div {
+  max-width: 640px;
 }
-.text h1 {
-  margin-bottom: 0.5em;
-  font-family: var(--font-plan);
-  font-size: clamp(32px, 3.1vw, 64px);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.2;
-}
-.place {
-  margin: 0.5em 0 1.3em;
+.body h2 {
+  margin-top: clamp(48px, 5vw, 96px);
   color: var(--line-soft);
-  font-size: clamp(16px, 1.1vw, 20px);
-  font-weight: 550;
+  font-size: 14px;
 }
-.text h2 {
-  margin-top: 1.8em;
-  color: var(--brand);
-  font-size: 15px;
-  font-weight: 700;
+.body ul {
+  margin: 10px 0 40px;
 }
-.text ul {
-  margin: 8px 0 28px;
-}
-.text li {
+.body li {
   border-bottom: 1px solid var(--hair);
-  font-size: clamp(16px, 1.1vw, 20px);
-  font-weight: 600;
-  padding: 0.5em 0;
+  font-size: 16px;
+  padding: 12px 0;
 }
-.text > a {
+.body img {
   width: 100%;
-}
-.more {
-  position: relative;
-  border-bottom: 1.5px solid var(--line-ink);
-}
-.more img {
-  width: 100%;
+  height: auto;
   max-height: 92svh;
   object-fit: cover;
 }
-.more figcaption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  background: var(--paper);
-  font-size: 16px;
-  font-weight: 700;
-  padding: 0.7em 1.2em 0.7em var(--gutter);
-}
 @media (max-width: 800px) {
-  .top {
-    display: block;
-  }
   .sheet {
-    border-right: 0;
-    border-bottom: 1.5px solid var(--line-ink);
+    padding: 0;
+  }
+  .sheet > :last-child {
+    padding: 0 var(--gutter);
   }
   .photo {
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
   }
-  .text {
-    padding: 26px var(--gutter) 52px;
+  .body[data-photo='true'] {
+    grid-template-columns: 1fr;
+  }
+  .body > img {
+    order: -1;
+    width: 78%;
+    margin-left: auto;
+  }
+  .body > a,
+  .body > div > a {
+    width: 100%;
   }
 }

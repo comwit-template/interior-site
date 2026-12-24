@@ -3,11 +3,11 @@
 import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
 import { everyWork, siteCopy } from '@/lib/site'
-import { planButton, WorkCard } from '@/services/app/_components'
+import { studioButton, WorkCard } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './home.module.css'
 
-export function Works() {
+export function WorksSection() {
   const work = useWork((state) => ({
     list: state.list.suspend({ ...everyWork, page: 1, limit: 5 }),
   }))
@@ -16,9 +16,9 @@ export function Works() {
   return (
     <section className={styles.works}>
       <header>
-        <h2 className="type-title">{siteCopy.nav.works}</h2>
-        <Link href="/works" className={planButton({ tone: 'line' })}>
-          모두 보기
+        <h2 className="type-display">{siteCopy.nav.works}</h2>
+        <Link href="/works" className={studioButton({ tone: 'line' })}>
+          작업 모두 보기
           <ArrowRightIcon />
         </Link>
       </header>

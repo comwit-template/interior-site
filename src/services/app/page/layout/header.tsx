@@ -3,10 +3,10 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { MenuIcon, PhoneIcon, XIcon } from '@comwit/ui/icons'
+import { MenuIcon, XIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy } from '@/lib/site'
-import { Brand, useContent } from '@/services/app/_components'
+import { Brand } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
 
 const links = [
@@ -18,7 +18,6 @@ const links = [
 export function Header() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
-  const { company } = useContent()
   return (
     <header
       className={styles.header}
@@ -55,9 +54,6 @@ export function Header() {
           </Link>
         ))}
       </nav>
-      <a href={`tel:${company.phone}`} className={styles.hotline}>
-        <PhoneIcon /> {company.phone}
-      </a>
     </header>
   )
 }

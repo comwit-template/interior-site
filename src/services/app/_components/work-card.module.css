@@ -5,8 +5,8 @@
 .photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: #e6e6e0;
+  aspect-ratio: var(--shape, 4 / 3);
+  background: #e6e3dd;
 }
 .photo img {
   position: absolute;
@@ -18,38 +18,25 @@
 .photo .plan {
   clip-path: inset(0 100% 0 0);
 }
-.photo::after {
-  position: absolute;
-  width: 3px;
-  background: var(--brand);
-  content: '';
-  inset: 0 auto 0 -3px;
+.text {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
 }
-.card > div:nth-child(2) {
-  margin-top: 6px;
-}
-.card h3 {
-  margin-top: 0.35em;
-}
-.card p {
-  margin-top: 0.25em;
+.text p {
+  flex: none;
   color: var(--line-soft);
-  font-size: clamp(15px, 1.05vw, 19px);
-  font-weight: 500;
+  font-size: 14px;
 }
 @media (hover: hover) {
   /* 1px 를 남겨 두어야 가리키기 전에 도면을 미리 받는다. 도면지와 같은 색이라 보이지 않는다. */
   .photo .plan {
     clip-path: inset(0 calc(100% - 1px) 0 0);
-    transition: clip-path 0.55s cubic-bezier(0.3, 0, 0.1, 1);
-  }
-  .photo::after {
-    transition: left 0.55s cubic-bezier(0.3, 0, 0.1, 1);
+    transition: clip-path 0.7s cubic-bezier(0.3, 0, 0.1, 1);
   }
   .card:hover .plan {
     clip-path: inset(0 50% 0 0);
-  }
-  .card:hover .photo::after {
-    left: 50%;
   }
 }

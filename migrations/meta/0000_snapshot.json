@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "06de081d-83e6-4409-a069-b9db145c3c8e",
+  "id": "56d0f7ac-623b-4095-b20b-ae1a330c0602",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "inquiries": {
@@ -197,6 +197,13 @@
         },
         "address": {
           "name": "address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hours": {
+          "name": "hours",
           "type": "text",
           "primaryKey": false,
           "notNull": true,

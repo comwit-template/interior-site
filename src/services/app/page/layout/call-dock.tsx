@@ -18,7 +18,7 @@ export function CallDock() {
         <PhoneIcon />
         {onContact ? company.phone : '전화'}
       </a>
-      {onContact ? null : <Link href="/contact">{siteCopy.nav.contact}</Link>}
+      {onContact ? null : <Link href="/contact">{siteCopy.label.contact}</Link>}
     </div>
   )
 }

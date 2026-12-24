@@ -17,7 +17,7 @@ export const Default: Story = { name: '기본' }
 export const Opened: Story = {
   name: '문의 펼치기',
   play: async ({ canvasElement }) => {
-    await userEvent.click(await within(canvasElement).findByText('식당 · 22평'))
+    await userEvent.click(await within(canvasElement).findByText(/22평/))
     const sheet = within(await within(document.body).findByRole('dialog'))
     await userEvent.click(sheet.getByRole('button', { name: '상담 중' }))
     await expect(inquiry.setStatus).toHaveBeenCalledWith('1', 'talking')

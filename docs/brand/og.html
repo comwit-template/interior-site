@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름과 사진, 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/jost/index.css" />
+<style>
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #f6f5f2;
+    color: #1c1b19;
+  }
+  /* 왼쪽은 도면, 오른쪽은 완성. 이름은 종이와 사진에 반씩 걸친다. */
+  .photo {
+    position: absolute;
+    inset: 126px 40px 40px;
+    overflow: hidden;
+    background: url('../../public/site/front-plan.webp') 50% 80% / cover;
+  }
+  .done {
+    position: absolute;
+    inset: 0;
+    background: url('../../public/site/front-after.webp') 50% 80% / cover;
+    clip-path: inset(0 0 0 34%);
+    color: #f6f5f2;
+  }
+  svg {
+    position: absolute;
+    left: 0;
+    width: 1120px;
+    overflow: visible;
+  }
+  text {
+    font: 300 236px 'Jost Variable';
+  }
+</style>
+<svg viewBox="0 0 1120 165" style="left: 40px; top: 43.5px">
+  <text x="-20" y="165" textLength="1144" fill="#1c1b19">HALFLIGHT</text>
+</svg>
+<div class="photo">
+  <svg viewBox="0 0 1120 165" style="top: -82.5px">
+    <text x="-20" y="165" textLength="1144" fill="#1c1b19">HALFLIGHT</text>
+  </svg>
+  <div class="done">
+    <svg viewBox="0 0 1120 165" style="top: -82.5px">
+      <text x="-20" y="165" textLength="1144" fill="#f6f5f2">HALFLIGHT</text>
+    </svg>
+  </div>
+</div>

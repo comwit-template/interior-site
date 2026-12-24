@@ -28,6 +28,7 @@ CREATE TABLE `site_profile` (
 	`business_number` text NOT NULL,
 	`license` text NOT NULL,
 	`address` text NOT NULL,
+	`hours` text NOT NULL,
 	`area` text NOT NULL,
 	`page` text NOT NULL,
 	`created_at` integer NOT NULL,

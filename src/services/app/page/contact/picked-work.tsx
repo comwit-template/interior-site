@@ -2,12 +2,12 @@
 
 import { XIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
-import { siteCopy, workLine, type WorkView } from '@/lib/site'
+import { finished, siteCopy, workLine, type WorkView } from '@/lib/site'
 import styles from './contact.module.css'
 
 /** 작업을 보고 온 손님에게 무엇을 보고 왔는지 보여 준다. 뺄 수 있다. */
 export function PickedWork({ work, onRemove }: { work: WorkView; onRemove(): void }) {
-  const { image, label } = work.photos.at(-1)!
+  const { image, label } = finished(work)
   return (
     <div className={styles.picked}>
       <img

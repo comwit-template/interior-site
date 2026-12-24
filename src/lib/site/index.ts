@@ -37,14 +37,16 @@ export const siteContentSchema = z.object({
     /** 실내건축공사업 같은 면허와 등록 번호. 비우면 화면에 나오지 않는다. */
     license: z.string().trim().max(60, '60자까지 쓸 수 있어요.'),
     address: line(100),
+    /** 비우면 화면에 나오지 않는다. */
+    hours: z.string().trim().max(40, '40자까지 쓸 수 있어요.'),
     /** 공사하러 가는 지역. 맨 아래에 나온다. */
     area: line(40),
   }),
   hero: z.object({
-    /** 첫 화면의 큰 글씨. 휴대폰에서 두 줄, 넓은 화면에서 한 줄이다. */
-    headline: z.tuple([line(6), line(8)]),
-    /** 사진 아래에 붙는 짧은 이름. */
-    caption: line(24),
+    /** 첫 화면의 아주 큰 글씨. 길이에 맞춰 화면 폭을 꽉 채운다. */
+    title: line(16),
+    /** 바로 아래에 이어지는 한 문장. */
+    body: line(90),
     /** 한 자리에서 찍은 사진. 앞에서부터 밀려난다. */
     stages: z.array(staged).min(2, '첫 화면 사진은 두 장이 있어야 해요.').max(3),
   }),
@@ -93,6 +95,12 @@ export type WorkView = WorkInput & { id: string }
 export const workLine = (work: Pick<WorkInput, 'area' | 'space' | 'size'>) =>
   [work.area, work.space, work.size + siteCopy.work.sizeUnit].join(' · ')
 
+/** 앞의 세 장까지 밀어서 비교하고, 네 번째부터는 아래에 이어서 보여 준다. */
+export const COMPARED = 3
+/** 다 지은 모습. 비교하는 사진 가운데 마지막 장이다. */
+export const finished = (work: Pick<WorkInput, 'photos'>) =>
+  work.photos.slice(0, COMPARED).at(-1)!
+
 /** 작업 목록을 거르는 조건. 평수는 min 이상 max 미만이다. */
 export type WorkFilter = { space: string | null; min: number | null; max: number | null }
 export const everyWork: WorkFilter = { space: null, min: null, max: null }
@@ -105,11 +113,8 @@ export const sizeBands = ([small, large]: SiteContent['choices']['sizeSteps']) =
     { label: `${large}평 이상`, min: large, max: null },
   ] as const
 
-/** 1평은 약 3.3㎡. 네모난 가게라면 한 변이 몇 m 쯤인지도 알려 준다. */
-export function floorOf(size: number) {
-  const area = size * 3.3058
-  return { area: Math.round(area), side: Math.round(Math.sqrt(area) * 10) / 10 }
-}
+/** 1평은 약 3.3㎡. */
+export const squareMeters = (size: number) => Math.round(size * 3.3058)
 
 export const PHOTO_LIMIT = 5
 export const uploadType = z.enum(['image/webp', 'image/jpeg'])

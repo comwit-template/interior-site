@@ -11,10 +11,9 @@ import { TextField } from '@/lib/components/ui/text-field'
 import { formatPhone, inquirySchema, siteCopy, type WorkView } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { planButton, useContent } from '@/services/app/_components'
+import { studioButton, useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
 import { Choices } from './choices'
-import { ContactHeader } from './contact-header'
 import { FieldGroup } from './field-group'
 import { PhotoPicker, type PickedPhoto } from './photo-picker'
 import { PickedWork } from './picked-work'
@@ -25,10 +24,11 @@ const { form, consent } = siteCopy
 const ORDER = ['space', 'size', 'condition', 'timing', 'area', 'note', 'phone', 'agreed'] as const
 type Field = (typeof ORDER)[number]
 
-const inputLook = 'rounded-none border-[1.5px] border-line-ink bg-white px-4 text-[18px]'
+const inputLook =
+  'rounded-none border-0 border-b border-line-ink/40 bg-transparent px-0 text-[17px] shadow-none placeholder:text-line-soft/70 focus-visible:border-line-ink focus-visible:ring-0'
 /** 이름과 오류는 단추 묶음(FieldGroup)과 같은 크기로 맞춘다. */
 const field =
-  'gap-3! [&_label]:text-[19px] [&_label]:font-bold [&_p]:text-[15px] [&_p]:font-semibold'
+  'gap-1! [&_label]:text-[16px] [&_label]:font-medium [&_p]:text-[14px] [&_p]:font-medium'
 
 /** 작업을 보고 왔으면 그 작업의 업종을 미리 골라 둔다. */
 export function ContactForm({ from }: { from: WorkView | null }) {
@@ -92,9 +92,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
   }
 
   return (
-    <>
-      <ContactHeader size={size || null} />
-      <form noValidate onSubmit={submit} className="grid gap-11">
+    <form noValidate onSubmit={submit} className="grid gap-13">
       {work ? <PickedWork work={work} onRemove={() => setWork(null)} /> : null}
 
       <FieldGroup name="space" label={form.space.label} error={errors.space}>
@@ -125,7 +123,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
       <div id="field-area">
         <TextField label={form.area.label} error={errors.area} className={field}>
           <Input
-            className={cn(inputLook, 'h-14')}
+            className={cn(inputLook, 'h-12')}
             value={area}
             placeholder={form.area.placeholder}
             autoComplete="address-level2"
@@ -141,7 +139,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
       <div id="field-note">
         <TextField label={form.note.label} error={errors.note} className={field}>
           <Textarea
-            className={cn(inputLook, 'min-h-28 py-3')}
+            className={cn(inputLook, 'min-h-24 py-2.5')}
             value={note}
             maxLength={500}
             placeholder={form.note.placeholder}
@@ -154,7 +152,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
         <TextField label={form.phone.label} error={errors.phone} className={field}>
           <Input
             type="tel"
-            className={cn(inputLook, 'h-14')}
+            className={cn(inputLook, 'h-12')}
             value={phone}
             placeholder={form.phone.placeholder}
             autoComplete="tel"
@@ -163,39 +161,39 @@ export function ContactForm({ from }: { from: WorkView | null }) {
         </TextField>
       </div>
 
-      <div id="field-agreed" className="border-t-[1.5px] border-line-ink pt-5">
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[18px] font-bold">
+      <div id="field-agreed" className="border-t border-hair pt-6">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[16px] font-medium">
           <Checkbox
             checked={agreed}
             onCheckedChange={answer('agreed', setAgreed)}
-            className="size-6 rounded-none border-line-ink bg-white"
+            className="size-5 rounded-none border-line-ink/50 bg-transparent"
           />
           {consent.label}
         </label>
         {errors.agreed ? (
-          <p role="alert" className="mt-1 text-[15px] font-semibold text-primary">
+          <p role="alert" className="mt-1 text-[14px] font-medium text-destructive-strong">
             {errors.agreed}
           </p>
         ) : null}
-        <dl className="mt-3 grid gap-1 text-[15px] leading-relaxed text-line-soft">
+        <dl className="mt-3 grid gap-1 text-[14px] leading-relaxed text-line-soft">
           {consent.rows.map(([label, value]) => (
             <div key={label} className="flex gap-3">
-              <dt className="w-[5.6em] shrink-0 font-bold">{label}</dt>
+              <dt className="w-[5.6em] shrink-0">{label}</dt>
               <dd>{value}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-[15px] text-line-soft">{consent.note}</p>
+        <p className="mt-2 text-[14px] text-line-soft">{consent.note}</p>
       </div>
 
       <div>
         {inquiry.error ? (
-          <p role="alert" className="mb-3 text-[16px] font-bold text-primary">
+          <p role="alert" className="mb-3 text-[15px] font-medium text-destructive-strong">
             {inquiry.error}
           </p>
         ) : null}
         {sampleSite ? (
-          <p className="mb-3 text-[16px] font-semibold">
+          <p className="mb-4 text-[14px] text-line-soft">
             견본 홈페이지예요. 상담은 이 브라우저에만 남고 실제로 접수되지 않아요.
           </p>
         ) : null}
@@ -204,13 +202,12 @@ export function ContactForm({ from }: { from: WorkView | null }) {
           variant="plain"
           size="none"
           disabled={inquiry.isSending}
-          className={cn(planButton(), 'h-16 w-full rounded-none text-[19px] [&_svg]:size-5!')}
+          className={cn(studioButton(), 'w-full rounded-none')}
         >
           {inquiry.isSending ? '보내는 중…' : '상담 신청하기'}
           <ArrowRightIcon />
         </Button>
       </div>
-      </form>
-    </>
+    </form>
   )
 }

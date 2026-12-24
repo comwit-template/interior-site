@@ -1,67 +1,64 @@
-/* 순서마다 사진과 글이 한 칸이다. 칸을 나누는 선만 있고 바탕은 바뀌지 않는다. */
+/* 사진과 글이 한 줄이고, 사진이 좌우로 번갈아 선다. */
+.steps {
+  display: grid;
+  gap: clamp(72px, 8vw, 160px);
+  padding: 0 var(--gutter) clamp(96px, 11vw, 220px);
+}
 .steps li {
   display: grid;
-  border-top: 1.5px solid var(--line-ink);
-  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  column-gap: clamp(16px, 1.7vw, 32px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 .steps img {
   width: 100%;
-  height: 100%;
-  max-height: 86svh;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
+  grid-column: 1 / span 5;
+  grid-row: 1;
   object-fit: cover;
 }
 .steps li > div {
-  display: flex;
-  flex-direction: column;
-  border-left: 1.5px solid var(--line-ink);
-  padding: clamp(24px, 2.6vw, 52px) var(--gutter) clamp(28px, 3vw, 60px) clamp(28px, 3.4vw, 68px);
+  grid-column: 7 / span 5;
+  grid-row: 1;
+}
+.steps li:nth-child(even) img {
+  grid-column: 8 / span 5;
+}
+.steps li:nth-child(even) > div {
+  grid-column: 2 / span 5;
 }
 .steps span {
-  color: var(--paper);
-  font-family: var(--font-plan);
-  font-size: clamp(88px, 11vw, 220px);
-  font-weight: 800;
-  line-height: 0.9;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 3px var(--brand);
+  color: var(--line-soft);
+  font-family: var(--font-studio);
+  font-size: 17px;
 }
 .steps h2 {
-  margin: auto 0 0.5em;
-  font-family: var(--font-plan);
-  font-size: clamp(30px, 3.2vw, 64px);
-  font-weight: 800;
-  letter-spacing: -0.045em;
+  margin: 6px 0 14px;
 }
 .ready {
-  display: grid;
   border-top: 1px solid var(--hair);
-  margin-top: 1.6em;
-  font-size: clamp(16px, 1.15vw, 21px);
-  font-weight: 550;
-  gap: 0.2em;
-  padding-top: 1em;
+  margin-top: 32px;
+  color: var(--line-soft);
+  font-size: 14px;
+  padding-top: 16px;
 }
 .ready b {
-  color: var(--brand);
-  font-size: 0.86em;
-  font-weight: 700;
+  display: block;
+  margin-top: 3px;
+  color: var(--line-ink);
+  font-size: 16px;
+  font-weight: 450;
 }
 @media (max-width: 800px) {
-  .steps li {
-    grid-template-columns: 1fr;
+  .steps li,
+  .steps li:nth-child(even) {
+    display: block;
+  }
+  .steps li:nth-child(even) img {
+    width: 82%;
+    margin-left: auto;
   }
   .steps li > div {
-    position: relative;
-    border-left: 0;
-    padding: 24px var(--gutter) 44px;
-  }
-  .steps span {
-    position: absolute;
-    top: -0.62em;
-    left: var(--gutter);
-  }
-  .steps h2 {
-    margin-top: 32px;
+    padding-top: 20px;
   }
 }

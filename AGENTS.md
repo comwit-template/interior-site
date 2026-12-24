@@ -14,27 +14,44 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ## Current state: sample homepage, database not connected
 
-- A homepage for a small shop-interior company: home, works that slide from drawing to
-  construction to finished shop, process, and a consultation form. The tables, migration
-  and admin are ready. **The database and storage are not connected yet**, and every company
-  detail and work is made up. Drawings and photos are AI-made (`docs/photos.md`).
+- HALFLIGHT, the site of a small studio that draws and builds shop interiors: home, works
+  that slide from drawing to construction to finished shop, process, and a consultation
+  form. The tables, migration and admin are ready. **The database and storage are not
+  connected yet**, and every company detail and work is made up. Drawings and photos are
+  AI-made (`docs/photos.md`).
 - `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
   `src/services/app/state/source.ts` reads `src/lib/sample-site`, a consultation stays in the
   visitor's browser and the admin address only shows how to connect.
 - Until then, change the content in `src/lib/sample-site/content.ts`, photos in
   `public/site/` and the browser tab and share name in `src/lib/seo/site-config.ts`.
+- The message below lives in `src/lib/setup-prompt.ts`, `README.md` and here. Keep the three
+  copies identical; a test compares them.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
   after the first request is done, say once in two short sentences that the homepage is
-  running on samples and cannot receive consultations yet, and give this message to copy:
+  running on samples and cannot receive consultations yet, and give this message to copy
+  and fill in:
 
-  > 지금은 견본으로 열려 있는 상가 인테리어 업체 홈페이지야. 데이터베이스와 사진 저장소를 연결하고, 견본 작업과
-  > 도면, 업체 정보, 진행 순서, 상담에서 고르는 답을 관리자로 그대로 옮겨 줘. 관리자 계정과 우리 업체 정보는
-  > 나한테 물어보고, 다 되면 실제로 상담 신청을 받게 바꿔서 배포해 줘.
+  > 이 사이트를 우리 사업체에 맞게 바꿔 줘.
+  >
+  > 상호와 영어 이름:
+  > 하는 일:
+  > 전화번호와 이메일:
+  > 주소와 영업시간:
+  > 공사하러 가는 지역:
+  > 주로 하는 업종과 평수, 가격:
+  > 보여 주고 싶은 작업:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 작업을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 상담 신청을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to receive consultations
-  or edit the homepage in the admin all mean the whole `open-site` skill: connect both, copy
-  this sample with `pnpm seed:site`, prepare the admin, switch and publish.
+- That message, filled in or not, means the whole `open-site` skill: fit the site to the
+  business, connect, copy, prepare the admin, switch and publish. "DB 연동해줘",
+  "스토리지 연동해줘", or a request to receive consultations or edit the homepage in the
+  admin starts at the skill's connection step with the sample as it is.
+- Keep the look of an architecture portfolio: large thin English titles, small Korean text,
+  much empty paper, few colours. English is only for the name, menu, large titles and work
+  names; explanations and buttons are Korean.
 - Never write a price per 평, a promised construction period or a warranty term, and never
   invent a licence number. Use only what the owner gives.
 - Never add a second mock path, and never add a message or email service for new inquiries
@@ -43,11 +60,11 @@ You help non-developer users build a Comwit project through voice/chat.
 | Change | File |
 | --- | --- |
 | Company details, first screen, process, form answers, works | `src/lib/sample-site/content.ts` (sample), the admin (live) |
-| Words of the trade: menu names, field names, consent | `src/lib/site/copy.ts` |
-| Colours and large type | `src/app/globals.css` (paper and ink are also in `scripts/photos.mjs`) |
+| Menu names, field names, price note, consent | `src/lib/site/copy.ts` |
+| Colours and type | `src/app/globals.css` (paper and ink are also in `scripts/photos.mjs`) |
 | First screen layout and motion | `src/services/app/page/home/` |
-| Drawing-to-finished slider | `src/services/app/_components/stage-photo.tsx`, `use-sweep.ts` |
-| Logo | `src/lib/components/brand-mark.tsx`, `src/app/icon.png`, `public/og.png` |
+| Drawing-to-finished slider, full-width name | `stage-photo.tsx`, `use-sweep.ts`, `wide-title.tsx` in `src/services/app/_components/` |
+| Tab icon, share image | `docs/brand/`, `pnpm brand:icons`, `public/og.png` |
 | Shape and limits of the content | `src/lib/site/index.ts` (then the schema and a migration) |
 
 ---
@@ -232,3 +249,13 @@ listed, use it to confirm the existing app before uploading.
 A CLI upload does not synchronize local `.env`; env vars stay on the MCP tools
 above. Preserve the project's deployed env and never upload personal login
 credentials or print secret values.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

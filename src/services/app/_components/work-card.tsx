@@ -1,14 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { siteCopy, type WorkView } from '@/lib/site'
-import { Measure } from './measure'
+import { finished, siteCopy, type WorkView } from '@/lib/site'
 import styles from './work-card.module.css'
 
-/** 완성 사진과 그 폭을 잰 듯한 평수. 가리키면 도면이 스치고 지나간다. */
+/** 완성 사진 한 장과 작은 글씨 한 줄. 가리키면 도면이 스치고 지나간다. */
 export function WorkCard({ work }: { work: WorkView }) {
   const plan = work.photos[0]
-  const done = work.photos.at(-1)!
+  const done = finished(work)
   return (
     <Link href={`/works/${work.id}`} className={styles.card}>
       <div className={styles.photo}>
@@ -30,14 +29,13 @@ export function WorkCard({ work }: { work: WorkView }) {
           loading="lazy"
         />
       </div>
-      <Measure>
-        {work.size}
-        {siteCopy.work.sizeUnit}
-      </Measure>
-      <h3 className="type-heading">{work.title}</h3>
-      <p>
-        {work.space} · {work.area}
-      </p>
+      <div className={styles.text}>
+        <h3 className="type-heading">{work.title}</h3>
+        <p>
+          {work.space} {work.size}
+          {siteCopy.work.sizeUnit}
+        </p>
+      </div>
     </Link>
   )
 }

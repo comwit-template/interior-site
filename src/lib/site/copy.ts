@@ -3,11 +3,10 @@
  * 업체 정보, 작업, 상담에서 고르는 답처럼 관리자에서 고치는 내용은 여기에 두지 않는다.
  */
 export const siteCopy = {
-  nav: {
-    works: '작업',
-    process: '진행 순서',
-    contact: '상담 신청',
-  },
+  /** 메뉴와 큰 제목. 영어는 여기와 이름에만 쓴다. */
+  nav: { works: 'Works', process: 'Process', contact: 'Contact' },
+  /** 단추, 탭 이름, 관리자에 쓰는 우리말. */
+  label: { works: '작업', process: '진행 순서', contact: '상담 신청' },
   /** 한 자리에서 찍은 사진의 단계. 이 순서대로 밀어 보며 비교한다. */
   stages: ['도면', '공사 중', '완성'],
   work: {
@@ -17,7 +16,7 @@ export const siteCopy = {
   },
   form: {
     area: { label: '가게 위치', placeholder: '예: 서울 마포구' },
-    space: { label: '어떤 가게인가요?', name: '업종' },
+    space: { label: '어떤 공간인가요?', name: '업종' },
     size: { label: '몇 평인가요?', unknown: '잘 모르겠어요', custom: '직접 적기' },
     condition: { label: '지금 어떤 상태인가요?', name: '지금 상태' },
     timing: { label: '언제 공사하고 싶으세요?', name: '희망 시기' },

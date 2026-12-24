@@ -8,7 +8,7 @@ import { Chip } from '@/lib/components/ui/chip'
 import { EmptyState } from '@/lib/components/ui/empty-state'
 import { Pager } from '@/lib/components/ui/pager'
 import { Skeleton } from '@/lib/components/ui/skeleton'
-import { workLine } from '@/lib/site'
+import { finished, workLine } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { adminCardRaised, AdminPage, AdminPageHeader } from '@/services/admin/_components'
 import { useAdminWork } from '@/services/admin/state/work'
@@ -48,7 +48,7 @@ export default function Works() {
                 className="flex items-center gap-4 p-3 transition-colors hover:bg-accent sm:p-4"
               >
                 <span className="flex shrink-0 gap-0.5 overflow-hidden rounded-control">
-                  {[item.photos[0], item.photos.at(-1)!].map(({ label, image }) => (
+                  {[item.photos[0], finished(item)].map(({ label, image }) => (
                     <img
                       key={image.url}
                       src={image.thumb ?? image.url}

@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
-import { planButton } from '@/services/app/_components'
+import { studioButton } from '@/services/app/_components'
 import type { SentInquiry } from '@/services/app/state/inquiry'
 
 const { form, work } = siteCopy
@@ -28,7 +28,7 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
   ]
   return (
     <div>
-      <h2 ref={title} tabIndex={-1} className="type-title text-[clamp(32px,3.4vw,64px)]! outline-none">
+      <h2 ref={title} tabIndex={-1} className="type-title outline-none">
         {sampleSite ? '이렇게 접수돼요.' : '상담을 신청했어요.'}
       </h2>
       <p className="type-body mt-[0.8em]">
@@ -38,22 +38,22 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
         {siteCopy.price}
       </p>
       {sent.failedPhotos ? (
-        <p role="alert" className="mt-3 text-[17px] font-bold text-primary">
+        <p role="alert" className="mt-3 text-[15px] font-medium text-destructive-strong">
           사진 {sent.failedPhotos}장은 올리지 못했어요. 통화할 때 알려 주세요.
         </p>
       ) : null}
-      <dl className="mt-9 border-t-[1.5px] border-line-ink text-[17px]">
+      <dl className="mt-10 border-t border-hair text-[16px]">
         {rows.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-6 border-b border-hair py-3.5">
             <dt className="shrink-0 text-line-soft">{label}</dt>
-            <dd className="text-right font-bold break-words whitespace-pre-wrap">{value}</dd>
+            <dd className="text-right font-medium break-words whitespace-pre-wrap">{value}</dd>
           </div>
         ))}
       </dl>
       <Button
         variant="plain"
         size="none"
-        className={`${planButton({ tone: 'line' })} mt-9 rounded-none`}
+        className={`${studioButton({ tone: 'line' })} mt-9 rounded-none`}
         onClick={onReset}
       >
         다시 신청하기

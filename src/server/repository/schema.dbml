@@ -24,6 +24,7 @@ Table site_profile {
   business_number text [not null]
   license text [not null, note: '면허와 등록 번호. 비어 있을 수 있다']
   address text [not null]
+  hours text [not null, note: '영업시간. 비어 있을 수 있다']
   area text [not null, note: '공사하러 가는 지역']
   page text [not null, note: '첫 화면, 진행 순서, 상담에서 고르는 답 JSON (siteContentSchema)']
   created_at integer [not null]

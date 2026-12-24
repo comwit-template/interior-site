@@ -20,7 +20,11 @@
 }
 .layer {
   position: absolute;
+  color: var(--paper);
   inset: 0;
+}
+.layer[data-stage='plan'] {
+  color: var(--line-ink);
 }
 .layer img {
   width: 100%;
@@ -33,33 +37,6 @@
 .layer[data-stage='done'] {
   clip-path: inset(0 0 0 var(--done));
 }
-/* 이름표는 자기 단계 안에서만 보인다. 선이 지나가면 함께 가려진다. */
-.layer span {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  background: var(--paper);
-  color: var(--line-ink);
-  font-size: clamp(13px, 0.98vw, 17px);
-  font-weight: 700;
-  line-height: 1;
-  padding: 0.65em 0.9em;
-  white-space: nowrap;
-}
-.layer[data-stage='plan'] span {
-  background: var(--line-ink);
-  color: var(--paper);
-}
-.layer[data-stage='draft'] span {
-  left: var(--draft);
-}
-.layer[data-stage='done'] span {
-  right: 0;
-  left: auto;
-  background: var(--brand);
-  color: #fff;
-}
-
 .edge {
   --at: var(--done);
   position: absolute;
@@ -71,36 +48,33 @@
 }
 .edge::before {
   position: absolute;
-  left: calc(var(--at) - 1.5px);
-  width: 3px;
+  left: var(--at);
+  width: 1px;
   height: 100%;
-  background: var(--brand);
+  background: var(--paper);
   content: '';
 }
-/* 끝까지 밀어도 손잡이는 사진 안에 남는다. */
-.edge svg {
-  position: absolute;
-  top: calc(50% - 22px);
-  left: clamp(0px, calc(var(--at) - 22px), calc(100% - 44px));
-  width: 44px;
-  height: 44px;
-  background: var(--brand);
-  color: #fff;
-  padding: 10px;
-}
 .edge[data-edge='draft']::before {
-  left: calc(var(--at) - 0.75px);
-  width: 1.5px;
   background: var(--line-ink);
 }
-/* 두 선이 붙어도 손잡이는 겹치지 않는다. */
-.edge[data-edge='draft'] svg {
-  border: 1.5px solid var(--line-ink);
+/* 끝까지 밀어도 손잡이는 사진 안에 남고, 두 선이 붙어도 서로 겹치지 않는다. */
+.edge svg {
+  position: absolute;
+  top: calc(56% - 20px);
+  left: clamp(8px, calc(var(--at) - 20px), calc(100% - 48px));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background: var(--paper);
   color: var(--line-ink);
-  transform: translateY(58px);
+  padding: 9px;
+}
+.edge[data-edge='draft'] svg {
+  top: calc(56% + 36px);
+  background: var(--line-ink);
+  color: var(--paper);
 }
 .edge:focus-visible svg {
-  outline: 3px solid var(--line-ink);
+  outline: 2px solid var(--line-ink);
   outline-offset: 3px;
 }

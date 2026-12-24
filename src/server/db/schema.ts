@@ -20,6 +20,7 @@ export const siteProfile = sqliteTable('site_profile', {
   businessNumber: text('business_number').notNull(),
   license: text('license').notNull(),
   address: text('address').notNull(),
+  hours: text('hours').notNull(),
   area: text('area').notNull(),
   /** 첫 화면, 진행 순서, 상담에서 고르는 답. */
   page: text('page', { mode: 'json' }).$type<Omit<SiteContent, 'company'>>().notNull(),

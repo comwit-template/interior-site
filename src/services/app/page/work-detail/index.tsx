@@ -3,21 +3,11 @@
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { ArrowLeftIcon, ArrowRightIcon } from '@comwit/ui/icons'
-import { siteCopy, type WorkView } from '@/lib/site'
+import { COMPARED, siteCopy, squareMeters, type WorkView } from '@/lib/site'
 import { keepPreviousKey } from '@/lib/state'
-import {
-  Measure,
-  PageTitle,
-  planButton,
-  StagePhoto,
-  StageTabs,
-  useSweep,
-} from '@/services/app/_components'
+import { StagePhoto, StageTabs, studioButton, useSweep } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './work-detail.module.css'
-
-/** 한 자리에서 밀어 보는 사진 수. 나머지는 아래에 크게 이어진다. */
-const COMPARED = 3
 
 export default function WorkDetail() {
   const { id } = useParams<{ id?: string }>()
@@ -33,79 +23,75 @@ function Detail({ item }: { item: WorkView }) {
   const sweep = useSweep(stages.length)
   return (
     <article>
-      <Link href="/works" className={styles.back}>
-        <ArrowLeftIcon />
-        {siteCopy.nav.works}
-      </Link>
-      <div className={styles.top}>
-        <div className={styles.sheet} {...sweep.frame}>
-          <StagePhoto className={styles.photo} stages={stages} title={item.title} sweep={sweep} />
-          <StageTabs stages={stages} sweep={sweep} />
-        </div>
-        <div className={styles.text}>
-          <h1>{item.title}</h1>
-          <Measure>
+      <header className={styles.head}>
+        <Link href="/works">
+          <ArrowLeftIcon />
+          {siteCopy.label.works}
+        </Link>
+        <h1 className="type-display">{item.title}</h1>
+        <p>
+          <span>{item.space}</span>
+          <span>{item.area}</span>
+          <span>
             {item.size}
-            {siteCopy.work.sizeUnit}
-          </Measure>
-          <p className={styles.place}>
-            {item.space} · {item.area}
-          </p>
-          <p className="type-body">{item.summary}</p>
+            {siteCopy.work.sizeUnit} ({squareMeters(item.size)}㎡)
+          </span>
+        </p>
+      </header>
+      <div className={styles.sheet} {...sweep.frame}>
+        <StagePhoto className={styles.photo} stages={stages} title={item.title} sweep={sweep} />
+        <StageTabs stages={stages} sweep={sweep} />
+      </div>
+      <div className={styles.body} data-photo={more.length > 0}>
+        <div>
+          <p className="type-title">{item.summary}</p>
           <h2>{siteCopy.work.tasks}</h2>
           <ul>
             {item.tasks.map((task) => (
               <li key={task}>{task}</li>
             ))}
           </ul>
-          <Link href={`/contact?work=${item.id}`} className={planButton()}>
-            이런 가게로 상담하기
+          <Link href={`/contact?work=${item.id}`} className={studioButton()}>
+            이런 공간으로 상담하기
             <ArrowRightIcon />
           </Link>
         </div>
-      </div>
-      {more.map(({ label, image }) => (
-        <figure key={image.url} className={styles.more}>
+        {more.map(({ label, image }) => (
           <img
+            key={image.url}
             src={image.url}
             alt={`${item.title} ${label}`}
             width={image.width}
             height={image.height}
             loading="lazy"
           />
-          <figcaption>{label}</figcaption>
-        </figure>
-      ))}
+        ))}
+      </div>
     </article>
   )
 }
 
 function WorkNotFound() {
   return (
-    <>
-      <PageTitle title="없는 작업이에요." />
-      <div className="px-(--gutter) pb-[14vw]">
-        <Link href="/works" className={planButton({ tone: 'line' })}>
-          {siteCopy.nav.works} 보기
-        </Link>
-      </div>
-    </>
+    <div className={styles.head}>
+      <h1 className="type-title">없는 작업이에요.</h1>
+      <Link href="/works">
+        작업 모두 보기
+        <ArrowRightIcon />
+      </Link>
+    </div>
   )
 }
 
 export function WorkDetailSkeleton() {
   return (
     <div aria-hidden="true">
-      <div className={styles.back} />
-      <div className={styles.top}>
-        <div className={styles.sheet}>
-          <div className={`${styles.photo} bg-line-ink/10`} />
-        </div>
-        <div className={styles.text}>
-          <div className="h-12 w-4/5 bg-line-ink/10" />
-          <div className="mt-6 h-6 w-1/2 bg-line-ink/10" />
-          <div className="mt-6 h-28 w-full bg-line-ink/10" />
-        </div>
+      <div className={styles.head}>
+        <div className="mt-11 h-[clamp(60px,10.4vw,190px)] w-3/5 bg-line-ink/8" />
+        <div className="mt-4 h-5 w-52 bg-line-ink/8" />
+      </div>
+      <div className={styles.sheet}>
+        <div className={`${styles.photo} bg-line-ink/8`} />
       </div>
     </div>
   )

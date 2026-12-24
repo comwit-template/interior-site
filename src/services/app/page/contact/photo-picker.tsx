@@ -48,10 +48,10 @@ export function PhotoPicker({
         <Button
           variant="plain"
           size="none"
-          className="aspect-square flex-col gap-1.5 rounded-none border-[1.5px] border-dashed border-line-ink bg-white text-[16px] font-bold hover:border-solid"
+          className="aspect-square flex-col gap-1.5 rounded-none border border-line-ink/25 text-[14px] text-line-soft hover:border-line-ink"
           onClick={() => input.current?.click()}
         >
-          <CameraIcon className="size-7" />
+          <CameraIcon className="size-6 stroke-[1.3]" />
           사진 넣기
         </Button>
       ) : null}

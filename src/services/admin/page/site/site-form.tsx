@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { Alert } from '@/lib/components/ui/alert'
 import { Button } from '@/lib/components/ui/button'
 import { Input } from '@/lib/components/ui/input'
+import { Textarea } from '@/lib/components/ui/textarea'
 import { toast } from '@/lib/components/ui/toast'
 import { TextField } from '@/lib/components/ui/text-field'
 import { siteContentSchema, siteCopy, type SiteContent } from '@/lib/site'
@@ -16,12 +17,16 @@ const COMPANY = [
   ['name', '업체 이름'],
   ['phone', '전화번호'],
   ['area', '공사하러 가는 지역'],
+  ['hours', '영업시간'],
   ['email', '이메일'],
   ['owner', '대표'],
   ['businessNumber', '사업자등록번호'],
   ['license', '면허와 등록 번호'],
   ['address', '주소'],
 ] as const
+
+/** 비우면 화면에 나오지 않는 칸. */
+const OPTIONAL: string[] = ['email', 'hours', 'license']
 
 export function SiteForm({ content }: { content: SiteContent }) {
   const [draft, setDraft] = useState(content)
@@ -56,26 +61,18 @@ export function SiteForm({ content }: { content: SiteContent }) {
       <AdminPageHeader title="업체 정보와 화면" action={saveButton} />
 
       <AdminSection title="첫 화면">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {([0, 1] as const).map((index) => (
-            <TextField key={index} label={index ? '큰 글씨 둘째 줄' : '큰 글씨 첫째 줄'} required>
-              <Input
-                value={hero.headline[index]}
-                maxLength={index ? 8 : 6}
-                onChange={(event) => {
-                  const headline: [string, string] = [...hero.headline]
-                  headline[index] = event.target.value
-                  patch('hero', { headline })
-                }}
-              />
-            </TextField>
-          ))}
-        </div>
-        <TextField label="사진 이름" required>
+        <TextField label="아주 큰 글씨" helperText="영어 이름이 가장 잘 어울려요." required>
           <Input
-            value={hero.caption}
-            maxLength={24}
-            onChange={(event) => patch('hero', { caption: event.target.value })}
+            value={hero.title}
+            maxLength={16}
+            onChange={(event) => patch('hero', { title: event.target.value })}
+          />
+        </TextField>
+        <TextField label="이어지는 한 문장" required>
+          <Textarea
+            value={hero.body}
+            maxLength={90}
+            onChange={(event) => patch('hero', { body: event.target.value })}
           />
         </TextField>
         <PhotoSteps
@@ -91,7 +88,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
             <TextField
               key={key}
               label={label}
-              required={key !== 'email' && key !== 'license'}
+              required={!OPTIONAL.includes(key)}
               className={key === 'address' || key === 'license' ? 'sm:col-span-2' : undefined}
             >
               <Input
@@ -110,7 +107,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
         <ChoiceFields draft={choices} onChange={setChoices} />
       </AdminSection>
 
-      <AdminSection title={siteCopy.nav.process}>
+      <AdminSection title={siteCopy.label.process}>
         <StepList
           steps={draft.steps}
           onChange={(steps) => setDraft((current) => ({ ...current, steps }))}

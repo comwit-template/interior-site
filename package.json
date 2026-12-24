@@ -24,6 +24,7 @@
     "validate:storybook": "tsc --project .storybook/tsconfig.json --noEmit && oxlint .storybook && node --test .agents/tests/storybook-api-mocks.test.mjs",
     "build-storybook": "pnpm run validate:storybook && storybook build",
     "test": "vitest run",
+    "brand:icons": "node scripts/brand-icons.mjs",
     "seed:site": "node scripts/run-server-script.mjs seed:site",
     "admin:create": "node scripts/run-server-script.mjs admin:create",
     "admin:path": "node .agents/scripts/setup-admin-path.mjs"
@@ -32,7 +33,7 @@
     "@brrrd/adapter": "^0.2.0",
     "@comwit/state": "2.8.1",
     "@comwit/ui": "0.12.2",
-    "@fontsource/gothic-a1": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
     "@gsap/react": "^2.1.1",
     "@hookform/resolvers": "^5.2.2",
     "@libsql/client": "^0.17.4",

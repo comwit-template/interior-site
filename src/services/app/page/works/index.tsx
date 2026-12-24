@@ -7,7 +7,7 @@ import { PageTitle } from '@/services/app/_components'
 export default function WorksPage({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <PageTitle title={siteCopy.nav.works} />
+      <PageTitle>{siteCopy.nav.works}</PageTitle>
       {children}
     </>
   )

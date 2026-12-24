@@ -5,8 +5,8 @@ import { mkdirSync, readdirSync } from 'node:fs'
 import { join, parse } from 'node:path'
 import sharp from 'sharp'
 
-const PAPER = [0xf5, 0xf5, 0xf1]
-const INK = [0x17, 0x19, 0x1c]
+const PAPER = [0xf6, 0xf5, 0xf2]
+const INK = [0x1c, 0x1b, 0x19]
 const [source] = process.argv.slice(2)
 if (!source) throw new Error('사용법: node scripts/photos.mjs <원본 폴더>')
 mkdirSync('public/site', { recursive: true })
@@ -14,7 +14,15 @@ mkdirSync('public/site', { recursive: true })
 /** 연필 얼룩처럼 옅은 회색은 종이로 보낸다. */
 async function drawing(file) {
   const gray = await sharp(file).grayscale().linear(1.12, -14).toColourspace('srgb').removeAlpha().png().toBuffer()
-  return sharp(gray)
+  // 도면 가장자리에 그려진 테두리는 종이로 덮는다.
+  const { width, height } = await sharp(gray).metadata()
+  const EDGE = 5
+  const clean = await sharp(gray)
+    .extract({ left: EDGE, top: EDGE, width: width - EDGE * 2, height: height - EDGE * 2 })
+    .extend({ top: EDGE, bottom: EDGE, left: EDGE, right: EDGE, background: '#fff' })
+    .png()
+    .toBuffer()
+  return sharp(clean)
     .linear(PAPER.map((paper, i) => (paper - INK[i]) / 255), INK)
     .png()
     .toBuffer()

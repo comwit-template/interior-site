@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { connection } from 'next/server'
 import { buildMetadata } from '@/lib/seo'
-import { siteCopy } from '@/lib/site'
+import { finished, siteCopy } from '@/lib/site'
 import WorkDetail, { WorkDetailSkeleton } from '@/services/app/page/work-detail'
 import { workApi } from '@/services/app/state/source'
 
@@ -13,8 +13,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params
   const work = await workApi.find(id)
-  if (!work) return { title: siteCopy.nav.works, robots: { index: false, follow: false } }
-  const after = work.photos.at(-1)!.image
+  if (!work) return { title: siteCopy.label.works, robots: { index: false, follow: false } }
+  const after = finished(work).image
   return buildMetadata({
     title: work.title,
     description: work.summary,

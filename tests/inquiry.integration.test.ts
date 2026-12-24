@@ -25,12 +25,14 @@ import { site as adminSite } from '@/services/admin/api/site'
 import { work as adminWork } from '@/services/admin/api/work'
 import { sampleData } from '@/lib/sample-site'
 
+/** 견본의 답과 작업은 업체에 맞게 바뀐다. 이름을 적지 않고 견본에서 골라 쓴다. */
+const { choices } = sampleData.content
 const input: InquiryInput = {
   workId: null,
-  space: '카페',
+  space: choices.spaces[0],
   size: 18,
-  condition: '빈 점포',
-  timing: '한두 달 안에',
+  condition: choices.conditions[0],
+  timing: choices.timings[0],
   area: '서울 마포구',
   note: '',
   phone: '010-0000-0000',
@@ -109,35 +111,38 @@ it('동의가 없거나 빈칸이 있으면 받지 않는다', async () => {
 
 it('관리자에서 답을 고치면 고친 답만 받고, 이미 받은 상담은 그대로 둔다', async () => {
   await inquiry.create(input, [])
-  const { choices } = sampleData.content
   await adminSite.save({
     ...sampleData.content,
-    choices: { ...choices, spaces: ['꽃집'], conditions: ['공사 중'], timings: ['내년 봄'] },
+    choices: { ...choices, spaces: ['새 업종'], conditions: ['새 상태'], timings: ['새 시기'] },
   })
-  const changed = { space: '꽃집', condition: '공사 중', timing: '내년 봄' }
-  for (const old of [{ space: '카페' }, { condition: '빈 점포' }, { timing: '한두 달 안에' }])
+  const changed = { space: '새 업종', condition: '새 상태', timing: '새 시기' }
+  for (const old of [
+    { space: input.space },
+    { condition: input.condition },
+    { timing: input.timing },
+  ])
     await expect(inquiry.create({ ...input, ...changed, ...old }, [])).rejects.toThrow('바뀌었어요')
   await inquiry.create({ ...input, ...changed, note: '창을 넓히고 싶어요.' }, [])
   const { items } = await adminInquiry.findAll({ status: null }, page)
   expect(items).toHaveLength(2)
-  expect(items.find((item) => item.space === '꽃집')).toMatchObject({
+  expect(items.find((item) => item.space === '새 업종')).toMatchObject({
     ...changed,
     note: '창을 넓히고 싶어요.',
   })
-  expect(items.find((item) => item.space === '카페')).toMatchObject({
-    condition: '빈 점포',
-    timing: '한두 달 안에',
+  expect(items.find((item) => item.space === input.space)).toMatchObject({
+    condition: input.condition,
+    timing: input.timing,
   })
 })
 
 it('보고 온 작업의 제목이 남고, 숨긴 작업은 붙지 않는다', async () => {
-  const { id, ...cafe } = sampleData.works[0]
-  await workRepository.create(cafe, id)
+  const { id, ...first } = sampleData.works[0]
+  await workRepository.create(first, id)
   await inquiry.create({ ...input, workId: id }, [])
-  await workRepository.update(id, { ...cafe, title: '바뀐 제목', published: false })
+  await workRepository.update(id, { ...first, title: '바뀐 제목', published: false })
   await inquiry.create({ ...input, workId: id, note: '숨긴 뒤' }, [])
   const { items } = await adminInquiry.findAll({ status: null }, page)
-  expect(items.find((item) => item.note === '')!.workTitle).toBe(cafe.title)
+  expect(items.find((item) => item.note === '')!.workTitle).toBe(first.title)
   expect(items.find((item) => item.note === '숨긴 뒤')!.workTitle).toBeNull()
 })
 
@@ -166,9 +171,9 @@ it('로그인하지 않으면 관리자 API가 모두 막힌다', async () => {
     () => adminInquiry.setStatus(id, 'done'),
     () => adminInquiry.remove(id),
     () => adminWork.findAll(page),
-    () => adminWork.find('cafe'),
+    () => adminWork.find('any'),
     () => adminWork.save(null, workInput),
-    () => adminWork.remove('cafe'),
+    () => adminWork.remove('any'),
     () => adminSite.find(),
     () => adminSite.save(sampleData.content),
     () => media.prepare('image/webp'),

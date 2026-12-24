@@ -1,29 +1,38 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { workId } from '@/lib/site'
+import { siteCopy, workId } from '@/lib/site'
+import { useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
 import { useWork } from '@/services/app/state/work'
 import { ContactForm } from './contact-form'
-import { ContactHeader } from './contact-header'
 import { ContactSent } from './contact-sent'
 import styles from './contact.module.css'
 
 export default function ContactPage() {
+  const { company } = useContent()
   const inquiry = useInquiry((state) => ({ sent: state.sent, actions: state.actions }))
   const from = workId.safeParse(useSearchParams().get('work')).data
   return (
     <div className={styles.page}>
-      {inquiry.sent ? (
-        <>
-          <ContactHeader size={inquiry.sent.size} />
+      <header>
+        <h1 className="type-display">{siteCopy.nav.contact}</h1>
+        <p className="type-body">
+          {siteCopy.price}
+          <br />
+          전화로 먼저 물어보셔도 좋아요.
+        </p>
+        <a href={`tel:${company.phone}`}>{company.phone}</a>
+      </header>
+      <div>
+        {inquiry.sent ? (
           <ContactSent sent={inquiry.sent} onReset={inquiry.actions.reset} />
-        </>
-      ) : from ? (
-        <FormFromWork id={from} />
-      ) : (
-        <ContactForm from={null} />
-      )}
+        ) : from ? (
+          <FormFromWork id={from} />
+        ) : (
+          <ContactForm from={null} />
+        )}
+      </div>
     </div>
   )
 }

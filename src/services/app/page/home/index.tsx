@@ -1,15 +1,15 @@
 'use client'
 
 import { Hero } from './hero'
-import { Process } from './process'
-import { Works } from './works'
+import { ProcessSection } from './process-section'
+import { WorksSection } from './works-section'
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Works />
-      <Process />
+      <WorksSection />
+      <ProcessSection />
     </>
   )
 }

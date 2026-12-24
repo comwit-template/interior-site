@@ -1,200 +1,138 @@
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 40px clamp(24px, 4vw, 80px);
+  grid-template-columns: 1fr 1fr;
+  padding: max(40px, 5vw) var(--gutter) clamp(96px, 10vw, 200px);
 }
 .page > header {
   position: sticky;
-  top: var(--bar);
+  top: calc(var(--bar) + 5vw);
   align-self: start;
-  padding: clamp(36px, 4.6vw, 92px) 3vw 48px var(--gutter);
+}
+.page > header h1 {
+  margin-left: -0.04em;
 }
 .page > header p {
-  margin: 1em 0;
+  margin: 32px 0 14px;
   color: var(--line-soft);
 }
 .page > header a {
-  display: inline-flex;
-  align-items: center;
-  font-size: clamp(22px, 1.9vw, 34px);
-  font-weight: 750;
+  font-size: clamp(20px, 1.6vw, 28px);
   font-variant-numeric: tabular-nums;
-  gap: 0.45em;
+  font-weight: 300;
 }
-.page > header a:hover {
-  color: var(--brand);
-}
-.page > header a svg {
-  width: 0.95em;
-  height: 0.95em;
-}
-.page > :last-child {
-  align-content: start;
-  border-left: 1.5px solid var(--line-ink);
-  padding: clamp(36px, 4.6vw, 92px) var(--gutter) clamp(72px, 7vw, 140px) clamp(28px, 4vw, 80px);
+.page > div {
+  padding-top: 1.2vw;
 }
 
-/* 맞붙은 칸. 선이 겹치지 않게 한 칸씩 당긴다. */
 .choices {
   display: flex;
   flex-wrap: wrap;
-  padding: 0 1.5px 1.5px 0;
+  gap: 8px;
 }
 .choices button {
-  min-width: 92px;
-  min-height: 56px;
-  flex: 1 1 auto;
-  border: 1.5px solid var(--line-ink);
+  min-height: 48px;
+  border: 1px solid #1c1b1940;
   border-radius: 0;
-  margin: 0 -1.5px -1.5px 0;
-  background: #fff;
-  font-size: 17px;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 450;
   padding: 0 18px;
 }
 @media (hover: hover) {
   .choices button:hover {
-    background: #ecece6;
+    border-color: var(--line-ink);
   }
 }
 .choices button[aria-pressed='true'] {
+  border-color: var(--line-ink);
   background: var(--line-ink);
   color: var(--paper);
 }
-.choices button:focus-visible {
-  z-index: 1;
-}
 
-.size {
-  display: grid;
-  align-items: start;
-  gap: 28px;
-}
-.inline {
-  display: none;
-}
-.beside {
-  width: min(100%, 25vw, (100svh - var(--bar) - 480px));
-  min-width: 210px;
-  margin-top: clamp(28px, 3vw, 56px);
-}
 .custom {
   display: flex;
   align-items: center;
-  margin-top: 16px;
-  font-size: 17px;
-  font-weight: 600;
+  margin-top: 12px;
+  color: var(--line-soft);
+  font-size: 15px;
   gap: 10px;
 }
 .custom input {
-  width: 96px;
-  height: 52px;
-  border: 1.5px solid var(--line-ink);
+  width: 72px;
+  height: 44px;
+  border: 0;
+  border-bottom: 1px solid #1c1b1960;
   border-radius: 0;
-  background: #fff;
-  font-size: 18px;
+  background: none;
+  box-shadow: none;
+  color: var(--line-ink);
+  font-size: 17px;
+  padding: 0 4px;
   text-align: right;
 }
-/* 12m 도면지 위의 방. 바닥 한 칸이 1m다. */
-.walls {
-  color: var(--brand);
-  transition: width 0.35s cubic-bezier(0.3, 0, 0.1, 1);
+.custom input:focus-visible {
+  border-color: var(--line-ink);
 }
-.walls > div:first-child {
-  aspect-ratio: 1;
-  border: 4px solid var(--line-ink);
-  background-color: #fff;
-  background-image:
-    linear-gradient(90deg, var(--hair) 1px, transparent 1px),
-    linear-gradient(var(--hair) 1px, transparent 1px);
-}
-.room p {
-  color: var(--line-soft);
-  font-size: 14px;
-  line-height: 1.55;
-}
-.room[data-empty='true'] .walls > div {
-  border: 1.5px dashed #17191c80;
-  background: none;
-}
-.room[data-empty='true'] p {
-  margin-top: 8px;
+.custom span {
+  margin-left: 6px;
 }
 
 .picked {
   display: grid;
-  align-items: center;
-  border: 1.5px solid var(--line-ink);
-  background: #fff;
-  gap: 18px;
-  grid-template-columns: 132px minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
 }
 .picked img {
   width: 100%;
-  height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
-.picked p {
-  color: var(--brand);
+.picked p,
+.picked span {
+  color: var(--line-soft);
   font-size: 14px;
-  font-weight: 700;
 }
 .picked strong {
   display: block;
-  font-size: 18px;
+  font-family: var(--font-studio);
+  font-size: 24px;
+  font-weight: 400;
   line-height: 1.35;
 }
-.picked span {
-  color: var(--line-soft);
-  font-size: 15px;
-}
 .picked button {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   align-self: start;
-  border-radius: 0;
 }
 .picked button svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.4;
 }
 
 @media (max-width: 1000px) {
   .page {
     display: block;
+    padding-top: 28px;
   }
   .page > header {
     position: static;
-    border-bottom: 1.5px solid var(--line-ink);
-    padding: 32px var(--gutter) 28px;
+    margin-bottom: 52px;
   }
-  .page > :last-child {
-    border-left: 0;
-    padding: 32px var(--gutter) 64px;
-  }
-}
-@media (max-width: 1000px) {
-  .beside {
-    display: none;
-  }
-  .inline {
-    display: block;
-    max-width: 280px;
+  .page > header p {
+    margin-top: 18px;
   }
 }
 @media (max-width: 640px) {
   .choices button {
-    min-width: 30%;
-    padding: 0 12px;
+    padding: 0 15px;
   }
   .picked {
     gap: 14px;
-    grid-template-columns: 104px minmax(0, 1fr) auto;
-  }
-  .picked img {
-    aspect-ratio: 1;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
   }
   .picked strong {
-    font-size: 16px;
+    font-size: 20px;
   }
 }

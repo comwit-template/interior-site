@@ -8,7 +8,7 @@ export default function ProcessPage() {
   const { steps } = useContent()
   return (
     <>
-      <PageTitle title={siteCopy.nav.process} />
+      <PageTitle>{siteCopy.nav.process}</PageTitle>
       <ol className={styles.steps}>
         {steps.map(({ title, body, ready, image }, index) => (
           <li key={title}>
@@ -21,12 +21,12 @@ export default function ProcessPage() {
             />
             <div>
               <span aria-hidden="true">{index + 1}</span>
-              <h2>{title}</h2>
+              <h2 className="type-title">{title}</h2>
               <p className="type-body">{body}</p>
               {ready ? (
                 <p className={styles.ready}>
-                  <b>준비해 주세요</b>
-                  {ready}
+                  준비해 주세요
+                  <b>{ready}</b>
                 </p>
               ) : null}
             </div>

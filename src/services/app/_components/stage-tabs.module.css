@@ -1,23 +1,33 @@
 .tabs {
   display: flex;
+  gap: clamp(18px, 1.8vw, 30px);
+}
+.tabs p {
+  align-self: center;
+  margin-left: auto;
+  color: var(--line-soft);
+  font-size: 14px;
 }
 .tabs button {
-  min-height: 52px;
-  flex: 1;
-  border-right: 1px solid var(--hair);
+  position: relative;
+  min-height: 48px;
   border-radius: 0;
+  color: var(--line-soft);
+  font-size: 14px;
+  font-weight: 450;
+}
+.tabs button[aria-pressed='true'] {
   color: var(--line-ink);
-  font-size: clamp(15px, 1.1vw, 19px);
-  font-weight: 650;
-  padding: 0 clamp(16px, 2vw, 34px);
-  white-space: nowrap;
+}
+.tabs button[aria-pressed='true']::after {
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  inset: auto 0 12px;
 }
 @media (hover: hover) {
   .tabs button:hover {
-    background: #17191c0d;
+    color: var(--line-ink);
   }
-}
-.tabs button[aria-pressed='true'] {
-  background: var(--line-ink);
-  color: var(--paper);
 }

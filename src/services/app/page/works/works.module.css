@@ -1,53 +1,63 @@
-/* 거르는 칸. 한 줄은 업종, 한 줄은 평수다. */
+/* 거르는 말. 한 줄은 업종, 한 줄은 평수다. */
 .filters {
-  border-block: 1.5px solid var(--line-ink);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 48px;
+  padding: 0 var(--gutter) clamp(20px, 2vw, 36px);
 }
 .filters > div {
   display: flex;
   overflow-x: auto;
-  padding-left: calc(var(--gutter) - clamp(16px, 1.7vw, 30px));
+  gap: 22px;
   scrollbar-width: none;
 }
-.filters > div + div {
-  border-top: 1px solid var(--hair);
-}
 .filters button {
-  min-height: 56px;
+  position: relative;
+  min-height: 44px;
   flex: none;
-  border-right: 1px solid var(--hair);
   border-radius: 0;
-  font-size: clamp(16px, 1.15vw, 20px);
-  font-weight: 650;
-  padding: 0 clamp(16px, 1.7vw, 30px);
+  color: var(--line-soft);
+  font-size: 16px;
+  font-weight: 450;
+}
+.filters button[aria-pressed='true'] {
+  color: var(--line-ink);
+}
+.filters button[aria-pressed='true']::after {
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  inset: auto 0 8px;
 }
 @media (hover: hover) {
   .filters button:hover {
-    background: #17191c0d;
+    color: var(--line-ink);
   }
-}
-.filters button[aria-pressed='true'] {
-  background: var(--line-ink);
-  color: var(--paper);
 }
 .list {
   display: grid;
-  gap: clamp(48px, 5vw, 100px) clamp(20px, 2.4vw, 48px);
+  gap: clamp(52px, 6vw, 120px) clamp(16px, 1.7vw, 32px);
   grid-template-columns: 1fr 1fr;
-  padding: clamp(28px, 3vw, 60px) var(--gutter) clamp(72px, 8vw, 150px);
+  padding: 0 var(--gutter) clamp(96px, 11vw, 220px);
 }
 .empty {
   display: grid;
   gap: 24px;
   justify-items: start;
-  padding: 12vw var(--gutter) 14vw;
+  padding: 9vw var(--gutter) 16vw;
 }
 @media (max-width: 800px) {
-  .list {
-    grid-template-columns: 1fr;
-    padding-inline: 0;
-    padding-top: 0;
+  .filters > div {
+    width: 100%;
+    padding: 0 var(--gutter);
+    margin: 0 calc(-1 * var(--gutter));
+    width: 100vw;
+    flex: none;
   }
-  .list > * > :not(:first-child) {
-    margin-inline: var(--gutter);
+  .list {
+    gap: 44px;
+    grid-template-columns: 1fr;
   }
 }

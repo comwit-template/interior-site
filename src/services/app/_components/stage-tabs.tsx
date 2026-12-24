@@ -20,6 +20,7 @@ export function StageTabs({ stages, sweep }: { stages: WorkView['photos']; sweep
           {label}
         </Button>
       ))}
+      <p>선을 밀어 보세요</p>
     </div>
   )
 }
