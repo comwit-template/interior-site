@@ -1,0 +1,67 @@
+/* 순서마다 사진과 글이 한 칸이다. 칸을 나누는 선만 있고 바탕은 바뀌지 않는다. */
+.steps li {
+  display: grid;
+  border-top: 1.5px solid var(--line-ink);
+  grid-template-columns: 1.25fr 1fr;
+}
+.steps img {
+  width: 100%;
+  height: 100%;
+  max-height: 86svh;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.steps li > div {
+  display: flex;
+  flex-direction: column;
+  border-left: 1.5px solid var(--line-ink);
+  padding: clamp(24px, 2.6vw, 52px) var(--gutter) clamp(28px, 3vw, 60px) clamp(28px, 3.4vw, 68px);
+}
+.steps span {
+  color: var(--paper);
+  font-family: var(--font-plan);
+  font-size: clamp(88px, 11vw, 220px);
+  font-weight: 800;
+  line-height: 0.9;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px var(--brand);
+}
+.steps h2 {
+  margin: auto 0 0.5em;
+  font-family: var(--font-plan);
+  font-size: clamp(30px, 3.2vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.ready {
+  display: grid;
+  border-top: 1px solid var(--hair);
+  margin-top: 1.6em;
+  font-size: clamp(16px, 1.15vw, 21px);
+  font-weight: 550;
+  gap: 0.2em;
+  padding-top: 1em;
+}
+.ready b {
+  color: var(--brand);
+  font-size: 0.86em;
+  font-weight: 700;
+}
+@media (max-width: 800px) {
+  .steps li {
+    grid-template-columns: 1fr;
+  }
+  .steps li > div {
+    position: relative;
+    border-left: 0;
+    padding: 24px var(--gutter) 44px;
+  }
+  .steps span {
+    position: absolute;
+    top: -0.62em;
+    left: var(--gutter);
+  }
+  .steps h2 {
+    margin-top: 32px;
+  }
+}

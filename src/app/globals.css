@@ -2,16 +2,51 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 업종의 색: 흰 도면지, 먹색 선, 벽돌색 하나. 다른 색으로 만들 때 여기부터 바꾼다. */
+:root {
+  --brand: #ad3f28;
+  --brand-foreground: #ffffff;
+  --brand-strong: #8c2f1c;
+  --brand-ink: #7c2a19;
+  --brand-surface: #f7e6e1;
+  --radius-scale: 0.2;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 도면지, 먹선, 덜 중요한 글씨, 칸을 나누는 가는 선 */
+  --paper: #f5f5f1;
+  --line-ink: #17191c;
+  --line-soft: #565a5f;
+  --hair: #17191c2e;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-line-ink: var(--line-ink);
+  --color-line-soft: var(--line-soft);
+  --color-hair: var(--hair);
+  --font-plan: 'Gothic A1', var(--font-pretendard), sans-serif;
+}
+
+/* 제목 글씨. 화면 폭을 따라 커진다. */
+@utility type-title {
+  font-family: var(--font-plan);
+  font-size: clamp(38px, 5.2vw, 104px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+@utility type-heading {
+  font-family: var(--font-plan);
+  font-size: clamp(21px, 1.9vw, 36px);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+}
+@utility type-body {
+  font-size: clamp(17px, 1.25vw, 23px);
+  font-weight: 450;
+  line-height: 1.7;
+  letter-spacing: -0.02em;
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or

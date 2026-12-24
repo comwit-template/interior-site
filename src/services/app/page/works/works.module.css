@@ -1,0 +1,51 @@
+/* 거르는 칸. 한 줄은 업종, 한 줄은 평수다. */
+.filters {
+  border-block: 1.5px solid var(--line-ink);
+}
+.filters > div {
+  display: flex;
+  overflow-x: auto;
+  padding-left: calc(var(--gutter) - clamp(16px, 1.7vw, 30px));
+  scrollbar-width: none;
+}
+.filters > div + div {
+  border-top: 1px solid var(--hair);
+}
+.filters button {
+  min-height: 56px;
+  flex: none;
+  border-right: 1px solid var(--hair);
+  border-radius: 0;
+  font-size: clamp(16px, 1.15vw, 20px);
+  font-weight: 650;
+  padding: 0 clamp(16px, 1.7vw, 30px);
+}
+.filters button:hover {
+  background: #17191c0d;
+}
+.filters button[aria-pressed='true'] {
+  background: var(--line-ink);
+  color: var(--paper);
+}
+.list {
+  display: grid;
+  gap: clamp(48px, 5vw, 100px) clamp(20px, 2.4vw, 48px);
+  grid-template-columns: 1fr 1fr;
+  padding: clamp(28px, 3vw, 60px) var(--gutter) clamp(72px, 8vw, 150px);
+}
+.empty {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding: 12vw var(--gutter) 14vw;
+}
+@media (max-width: 800px) {
+  .list {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+    padding-top: 0;
+  }
+  .list > * > :not(:first-child) {
+    margin-inline: var(--gutter);
+  }
+}

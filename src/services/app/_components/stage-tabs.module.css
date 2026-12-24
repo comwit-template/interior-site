@@ -1,0 +1,21 @@
+.tabs {
+  display: flex;
+}
+.tabs button {
+  min-height: 52px;
+  flex: 1;
+  border-right: 1px solid var(--hair);
+  border-radius: 0;
+  color: var(--line-ink);
+  font-size: clamp(15px, 1.1vw, 19px);
+  font-weight: 650;
+  padding: 0 clamp(16px, 2vw, 34px);
+  white-space: nowrap;
+}
+.tabs button:hover {
+  background: #17191c0d;
+}
+.tabs button[aria-pressed='true'] {
+  background: var(--line-ink);
+  color: var(--paper);
+}
