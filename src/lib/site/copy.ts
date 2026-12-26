@@ -6,35 +6,35 @@ export const siteCopy = {
   /** 메뉴와 큰 제목. 영어는 여기와 이름에만 쓴다. */
   nav: { works: 'Works', process: 'Process', contact: 'Contact' },
   /** 단추, 탭 이름, 관리자에 쓰는 우리말. */
-  label: { works: '작업', process: '진행 순서', contact: '상담 신청' },
+  label: { works: '시공 사례', process: '진행 순서', contact: '상담 신청' },
   /** 한 자리에서 찍은 사진의 단계. 이 순서대로 밀어 보며 비교한다. */
   stages: ['도면', '공사 중', '완성'],
   work: {
     size: '평수',
     sizeUnit: '평',
-    tasks: '공사한 것',
+    tasks: '시공 범위',
   },
   form: {
-    area: { label: '가게 위치', placeholder: '예: 서울 마포구' },
-    space: { label: '어떤 공간인가요?', name: '업종' },
-    size: { label: '몇 평인가요?', unknown: '잘 모르겠어요', custom: '직접 적기' },
-    condition: { label: '지금 어떤 상태인가요?', name: '지금 상태' },
-    timing: { label: '언제 공사하고 싶으세요?', name: '희망 시기' },
-    note: { label: '더 알려 주실 것', placeholder: '예: 주방을 넓히고 싶어요. 간판도 바꾸고 싶어요.' },
-    photos: { label: '가게 사진', hint: '있으면 상담이 빨라져요. 5장까지 올릴 수 있어요.' },
+    area: { label: '현장 위치', placeholder: '예: 서울 마포구' },
+    space: { label: '업종', name: '업종' },
+    size: { label: '공사할 공간의 평수', unknown: '모름', custom: '직접 입력' },
+    condition: { label: '현장 상태', name: '현장 상태' },
+    timing: { label: '희망 공사 시기', name: '희망 공사 시기' },
+    note: { label: '희망 공사 내용', placeholder: '예: 주방 확장, 간판 교체' },
+    photos: { label: '현장 사진', hint: '최대 5장' },
     phone: { label: '연락처', placeholder: '010-0000-0000' },
-    work: { label: '마음에 든 작업' },
+    work: { label: '참고할 시공 사례' },
   },
   /** 가격은 화면에 적지 않는다. */
-  price: '금액은 현장을 보고 정해요.',
+  price: '현장 확인 후 견적을 안내합니다.',
   /** 개인정보 동의 문구. 실제로 쓰기 전에 업체의 보관 기간에 맞게 고친다. */
   consent: {
-    label: '개인정보 수집과 이용에 동의합니다',
+    label: '개인정보 수집·이용에 동의합니다',
     rows: [
-      ['모으는 정보', '연락처, 가게 위치와 정보, 가게 사진'],
-      ['쓰는 곳', '상담과 현장 방문 일정 안내'],
-      ['보관 기간', '상담을 마친 뒤 1년까지'],
+      ['수집 항목', '연락처, 현장 위치와 정보, 현장 사진'],
+      ['이용 목적', '상담과 현장 방문 일정 안내'],
+      ['보관 기간', '상담 종료 후 1년까지'],
     ],
-    note: '동의하지 않으셔도 됩니다. 그때는 전화로 문의해 주세요.',
+    note: '동의를 거부할 수 있습니다. 동의하지 않으면 전화로 문의해 주세요.',
   },
 } as const

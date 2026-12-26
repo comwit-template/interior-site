@@ -21,7 +21,7 @@ export function PickedWork({ work, onRemove }: { work: WorkView; onRemove(): voi
         <strong>{work.title}</strong>
         <span>{workLine(work)}</span>
       </div>
-      <Button variant="plain" size="none" aria-label="이 작업 빼기" onClick={onRemove}>
+      <Button variant="plain" size="none" aria-label="참고할 시공 사례 빼기" onClick={onRemove}>
         <XIcon />
       </Button>
     </div>

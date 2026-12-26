@@ -52,7 +52,7 @@ function Detail({ item }: { item: WorkView }) {
             ))}
           </ul>
           <Link href={`/contact?work=${item.id}`} className={studioButton()}>
-            이런 공간으로 상담하기
+            이 사례로 상담 신청서 작성
             <ArrowRightIcon />
           </Link>
         </div>
@@ -74,9 +74,9 @@ function Detail({ item }: { item: WorkView }) {
 function WorkNotFound() {
   return (
     <div className={styles.head}>
-      <h1 className="type-title">없는 작업이에요.</h1>
+      <h1 className="type-title">시공 사례를 찾을 수 없습니다.</h1>
       <Link href="/works">
-        작업 모두 보기
+        전체 시공 사례 보기
         <ArrowRightIcon />
       </Link>
     </div>

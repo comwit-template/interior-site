@@ -25,7 +25,7 @@ export default function ProcessPage() {
               <p className="type-body">{body}</p>
               {ready ? (
                 <p className={styles.ready}>
-                  준비해 주세요
+                  준비 사항
                   <b>{ready}</b>
                 </p>
               ) : null}

@@ -60,7 +60,7 @@ export function ChoiceFields({
           <TextField
             key={index}
             label={index ? '큰 가게는 몇 평부터' : '작은 가게는 몇 평 미만'}
-            helperText="작업 목록을 평수로 거를 때 써요."
+            helperText="시공 사례의 평수 필터 기준입니다."
             required
           >
             <Input

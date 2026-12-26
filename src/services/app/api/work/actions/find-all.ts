@@ -18,7 +18,7 @@ const query = z.object({
 
 async function _findAll(input: WorkQuery): Promise<Pageable<WorkView>> {
   const parsed = query.safeParse(input)
-  if (!parsed.success) throw new ActionError('작업을 찾지 못했어요.')
+  if (!parsed.success) throw new ActionError('시공 사례를 찾을 수 없습니다.')
   const { page, limit, ...filter } = parsed.data
   const found = await workRepository.findAll({ publishedOnly: true, ...filter }, { page, limit })
   return { ...found, items: found.items.map(presentWork) }

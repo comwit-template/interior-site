@@ -23,7 +23,7 @@ export function WorkList() {
     <>
       <WorkFilters />
       <p className="sr-only" role="status">
-        작업 {total}곳
+        시공 사례 {total}건
       </p>
       {items.length ? (
         <div className={styles.list} aria-busy={work.list.isFetching}>
@@ -34,7 +34,7 @@ export function WorkList() {
       ) : (
         <div className={styles.empty}>
           <p className="type-title">
-            {filtered ? '여기에 맞는 작업은 아직 없어요.' : '곧 작업을 올릴게요.'}
+            {filtered ? '선택한 조건에 맞는 시공 사례가 없습니다.' : '등록한 시공 사례가 없습니다.'}
           </p>
           {filtered ? (
             <Button
@@ -43,7 +43,7 @@ export function WorkList() {
               className={studioButton({ tone: 'line' })}
               onClick={() => work.actions.setFilter(everyWork)}
             >
-              모든 작업 보기
+              전체 시공 사례 보기
             </Button>
           ) : null}
         </div>

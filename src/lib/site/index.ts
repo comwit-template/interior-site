@@ -68,7 +68,7 @@ export const siteContentSchema = z.object({
     conditions: options,
     timings: options,
     sizes: z.array(pyeong).min(1, '평수를 하나 이상 적어 주세요.').max(8),
-    /** 작업 목록을 셋으로 나누는 평수 두 개. [15, 25] 면 15평 미만, 15~25평, 25평 이상. */
+    /** 작업 목록을 셋으로 나누는 평수 두 개. [15, 25] 면 15평 미만, 15~24평, 25평 이상. */
     sizeSteps: z
       .tuple([pyeong, pyeong])
       .refine(([small, large]) => small < large, '나누는 평수는 작은 것부터 적어 주세요.'),
@@ -109,7 +109,7 @@ export const everyWork: WorkFilter = { space: null, min: null, max: null }
 export const sizeBands = ([small, large]: SiteContent['choices']['sizeSteps']) =>
   [
     { label: `${small}평 미만`, min: null, max: small },
-    { label: `${small}~${large}평`, min: small, max: large },
+    { label: large === small + 1 ? `${small}평` : `${small}~${large - 1}평`, min: small, max: large },
     { label: `${large}평 이상`, min: large, max: null },
   ] as const
 
@@ -137,16 +137,16 @@ export const inquirySchema = z.object({
   workId: workId.nullable(),
   space: z.string().trim().min(1, '업종을 골라 주세요.').max(12),
   /** null 은 모른다는 답이다. */
-  size: z.number('평수를 고르거나 모른다고 골라 주세요.').int().min(1).max(999).nullable(),
-  condition: z.string().trim().min(1, '지금 상태를 골라 주세요.').max(12),
-  timing: z.string().trim().min(1, '시기를 골라 주세요.').max(12),
-  area: z.string().trim().min(2, '가게 위치를 적어 주세요.').max(60, '60자까지 쓸 수 있어요.'),
+  size: z.number('평수를 선택하거나 ‘모름’을 선택해 주세요.').int().min(1).max(999).nullable(),
+  condition: z.string().trim().min(1, '현장 상태를 선택해 주세요.').max(12),
+  timing: z.string().trim().min(1, '희망 공사 시기를 선택해 주세요.').max(12),
+  area: z.string().trim().min(2, '현장 위치를 두 글자 이상 입력해 주세요.').max(60, '60자까지 쓸 수 있어요.'),
   note: z.string().trim().max(500, '500자까지 쓸 수 있어요.'),
   phone: z
     .string()
     .transform(formatPhone)
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '개인정보 수집·이용에 동의해 주세요.'),
 })
 export type InquiryInput = z.infer<typeof inquirySchema>
 

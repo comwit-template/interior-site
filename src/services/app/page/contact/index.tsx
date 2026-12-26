@@ -1,6 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { sampleSite } from '@/lib/site-mode'
 import { siteCopy, workId } from '@/lib/site'
 import { useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
@@ -20,7 +21,7 @@ export default function ContactPage() {
         <p className="type-body">
           {siteCopy.price}
           <br />
-          전화로 먼저 물어보셔도 좋아요.
+          {sampleSite ? '신청서 미리보기만 가능합니다.' : '전화 상담도 가능합니다.'}
         </p>
         <a href={`tel:${company.phone}`}>{company.phone}</a>
       </header>

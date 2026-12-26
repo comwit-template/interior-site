@@ -19,16 +19,17 @@ export function Footer() {
           <address>
             <a href={`tel:${company.phone}`}>{company.phone}</a>
             {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
-            <span>{company.address}</span>
+            {sampleSite ? null : <span>{company.address}</span>}
             {company.hours ? <span>{company.hours}</span> : null}
             <span>{company.area}</span>
           </address>
-          <address>
-            <span>대표 {company.owner}</span>
-            <span>사업자등록번호 {company.businessNumber}</span>
-            {company.license ? <span>{company.license}</span> : null}
-          </address>
-          {sampleSite ? <p>업체 정보와 작업은 견본이고, 도면과 사진은 AI로 만들었어요.</p> : null}
+          {sampleSite ? null : (
+            <address>
+              <span>대표 {company.owner}</span>
+              <span>사업자등록번호 {company.businessNumber}</span>
+              {company.license ? <span>{company.license}</span> : null}
+            </address>
+          )}
         </div>
         <a href="#top" className={styles.top} aria-label="맨 위로">
           <ArrowUpIcon className="size-5 stroke-[1.4]" />

@@ -47,7 +47,7 @@ export const sendActions = action<InquiryActions>(({ state }) => {
         }
       } catch (error) {
         this.model.error =
-          error instanceof Error ? error.message : '상담을 신청하지 못했어요. 다시 눌러 주세요.'
+          error instanceof Error ? error.message : '상담 신청을 마치지 못했습니다. 다시 시도해 주세요.'
       } finally {
         this.model.isSending = false
       }

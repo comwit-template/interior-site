@@ -29,24 +29,23 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
   return (
     <div>
       <h2 ref={title} tabIndex={-1} className="type-title outline-none">
-        {sampleSite ? '이렇게 접수돼요.' : '상담을 신청했어요.'}
+        {sampleSite ? '신청 내용 미리보기' : '상담 신청을 접수했습니다.'}
       </h2>
       <p className="type-body mt-[0.8em]">
         {sampleSite
-          ? '견본 홈페이지라 실제로 접수되지 않았어요. 적은 내용은 이 브라우저에만 남아 있어요.'
-          : '적어 주신 번호로 연락드릴게요.'}{' '}
-        {siteCopy.price}
+          ? '실제 상담 신청은 접수하지 않았습니다. 입력하신 내용과 사진은 전송하지 않았습니다.'
+          : '입력하신 번호로 연락드립니다.'}
       </p>
       {sent.failedPhotos ? (
         <p role="alert" className="mt-3 text-[15px] font-medium text-destructive-strong">
-          사진 {sent.failedPhotos}장은 올리지 못했어요. 통화할 때 알려 주세요.
+          사진 {sent.failedPhotos}장을 첨부하지 못했습니다.
         </p>
       ) : null}
       <dl className="mt-10 border-t border-hair text-[16px]">
         {rows.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-6 border-b border-hair py-3.5">
             <dt className="shrink-0 text-line-soft">{label}</dt>
-            <dd className="text-right font-medium break-words whitespace-pre-wrap">{value}</dd>
+            <dd className="min-w-0 text-right font-medium [overflow-wrap:anywhere] whitespace-pre-wrap">{value}</dd>
           </div>
         ))}
       </dl>
@@ -56,7 +55,7 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
         className={`${studioButton({ tone: 'line' })} mt-9 rounded-none`}
         onClick={onReset}
       >
-        다시 신청하기
+        신청서 다시 작성
       </Button>
     </div>
   )

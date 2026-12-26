@@ -61,3 +61,16 @@
     grid-template-columns: 1fr;
   }
 }
+
+.filters[data-space-only='true'] {
+  min-width: 0;
+  padding: 0;
+}
+@media (max-width: 800px) {
+  .filters[data-space-only='true'] > div {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    gap: clamp(10px, calc((100vw - 275px) / 5), 18px);
+  }
+}

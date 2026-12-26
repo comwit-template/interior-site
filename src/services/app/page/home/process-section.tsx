@@ -22,7 +22,7 @@ export function ProcessSection() {
           ))}
         </ol>
         <Link href="/process" className={studioButton({ tone: 'line' })}>
-          준비할 것까지 보기
+          단계별 준비 사항 보기
           <ArrowRightIcon />
         </Link>
       </div>

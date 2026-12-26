@@ -132,12 +132,12 @@ export function ContactForm({ from }: { from: WorkView | null }) {
         </TextField>
       </div>
 
-      <FieldGroup name="photos" label={form.photos.label} hint={form.photos.hint}>
+      <FieldGroup name="photos" label={form.photos.label + ' (선택)'} hint={form.photos.hint}>
         <PhotoPicker photos={photos} onChange={setPhotos} />
       </FieldGroup>
 
       <div id="field-note">
-        <TextField label={form.note.label} error={errors.note} className={field}>
+        <TextField label={form.note.label + ' (선택)'} error={errors.note} className={field}>
           <Textarea
             className={cn(inputLook, 'min-h-24 py-2.5')}
             value={note}
@@ -194,7 +194,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
         ) : null}
         {sampleSite ? (
           <p className="mb-4 text-[14px] text-line-soft">
-            견본 홈페이지예요. 상담은 이 브라우저에만 남고 실제로 접수되지 않아요.
+            입력 내용은 이 브라우저에만 남습니다. 실제 상담 신청은 접수하지 않습니다.
           </p>
         ) : null}
         <Button
@@ -204,7 +204,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
           disabled={inquiry.isSending}
           className={cn(studioButton(), 'w-full rounded-none')}
         >
-          {inquiry.isSending ? '보내는 중…' : '상담 신청하기'}
+          {sampleSite ? '신청 내용 미리보기' : inquiry.isSending ? '보내는 중…' : '상담 신청하기'}
           <ArrowRightIcon />
         </Button>
       </div>

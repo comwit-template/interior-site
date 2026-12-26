@@ -11,7 +11,7 @@ export const siteConfig = {
   title: "HALFLIGHT | 상가 인테리어 스튜디오",
   /** Default description for search results and OG. */
   description:
-    "카페, 식당, 미용실, 사무실, 옷가게의 공간을 그리고 짓는 스튜디오. 도면이 가게가 되는 모습을 밀어서 보고 상담을 신청하세요.",
+    "서울·경기·인천 상업 공간 설계·시공. 카페, 식당, 미용실, 사무실, 옷가게의 시공 사례를 업종과 평수로 찾고 도면부터 완공까지 비교할 수 있습니다.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

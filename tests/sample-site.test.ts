@@ -33,6 +33,11 @@ it('작업의 업종은 상담에서 고를 수 있어 그대로 이어진다', 
   for (const { space } of works) expect(content.choices.spaces).toContain(space)
 })
 
+it('평수 필터 이름에서 다음 구간의 시작 평수를 제외한다', () => {
+  expect(sizeBands([15, 25]).map(({ label }) => label)).toEqual(['15평 미만', '15~24평', '25평 이상'])
+  expect(sizeBands([15, 16])[1].label).toBe('15평')
+})
+
 it('평수로 나눈 세 묶음에 모든 작업이 한 번씩만 들어간다', async () => {
   const bands = await Promise.all(
     sizeBands(content.choices.sizeSteps).map(({ min, max }) =>

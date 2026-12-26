@@ -6,7 +6,7 @@ import { useContent } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './works.module.css'
 
-export function WorkFilters() {
+export function WorkFilters({ spaceOnly = false }: { spaceOnly?: boolean }) {
   const { choices } = useContent()
   const work = useWork((state) => ({
     spaces: state.spaces.load(),
@@ -20,7 +20,7 @@ export function WorkFilters() {
   )
   const bands = [{ label: '모든 평수', min: null, max: null }, ...sizeBands(choices.sizeSteps)]
   return (
-    <div className={styles.filters}>
+    <div className={styles.filters} data-space-only={spaceOnly}>
       <div role="group" aria-label={siteCopy.form.space.name}>
         {[null, ...spaces].map((name) => (
           <Button
@@ -28,25 +28,29 @@ export function WorkFilters() {
             variant="plain"
             size="none"
             aria-pressed={space === name}
-            onClick={() => work.actions.setFilter({ space: name })}
+            onClick={() =>
+              work.actions.setFilter(spaceOnly ? { space: name, min: null, max: null } : { space: name })
+            }
           >
             {name ?? '모든 업종'}
           </Button>
         ))}
       </div>
-      <div role="group" aria-label={siteCopy.work.size}>
-        {bands.map((band) => (
-          <Button
-            key={band.label}
-            variant="plain"
-            size="none"
-            aria-pressed={min === band.min && max === band.max}
-            onClick={() => work.actions.setFilter({ min: band.min, max: band.max })}
-          >
-            {band.label}
-          </Button>
-        ))}
-      </div>
+      {spaceOnly ? null : (
+        <div role="group" aria-label={siteCopy.work.size}>
+          {bands.map((band) => (
+            <Button
+              key={band.label}
+              variant="plain"
+              size="none"
+              aria-pressed={min === band.min && max === band.max}
+              onClick={() => work.actions.setFilter({ min: band.min, max: band.max })}
+            >
+              {band.label}
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

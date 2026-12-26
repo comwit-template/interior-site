@@ -16,7 +16,7 @@ import { StepList } from './step-list'
 const COMPANY = [
   ['name', '업체 이름'],
   ['phone', '전화번호'],
-  ['area', '공사하러 가는 지역'],
+  ['area', '시공 지역'],
   ['hours', '영업시간'],
   ['email', '이메일'],
   ['owner', '대표'],
@@ -61,14 +61,14 @@ export function SiteForm({ content }: { content: SiteContent }) {
       <AdminPageHeader title="업체 정보와 화면" action={saveButton} />
 
       <AdminSection title="첫 화면">
-        <TextField label="아주 큰 글씨" helperText="영어 이름이 가장 잘 어울려요." required>
+        <TextField label="첫 화면 제목" helperText="영어 이름이 가장 잘 어울려요." required>
           <Input
             value={hero.title}
             maxLength={16}
             onChange={(event) => patch('hero', { title: event.target.value })}
           />
         </TextField>
-        <TextField label="이어지는 한 문장" required>
+        <TextField label="시공 지역 뒤에 표시할 소개 문구" required>
           <Textarea
             value={hero.body}
             maxLength={90}
@@ -101,8 +101,8 @@ export function SiteForm({ content }: { content: SiteContent }) {
       </AdminSection>
 
       <AdminSection
-        title="상담에서 고르는 답"
-        description="한 줄에 하나씩 적어 주세요. 이미 받은 문의는 바뀌지 않아요."
+        title="상담 신청서 선택 항목"
+        description="선택지를 한 줄에 하나씩 입력해 주세요. 기존 문의에는 영향을 주지 않습니다."
       >
         <ChoiceFields draft={choices} onChange={setChoices} />
       </AdminSection>

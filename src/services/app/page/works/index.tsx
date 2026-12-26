@@ -13,3 +13,4 @@ export default function WorksPage({ children }: { children: React.ReactNode }) {
   )
 }
 export { WorkList, WorkListSkeleton } from './work-list'
+export { WorkFilters } from './work-filters'
